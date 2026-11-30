@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:MVVM.View.Contorls"
              mc:Ignorable="d" 
              d:DesignHeight="750" d:DesignWidth="800"
-             Background="White" FontSize="22">
+             Background="White" FontSize="22" Name="MainWindow">
     <DockPanel>
         <DockPanel DockPanel.Dock="Top">
             <Menu DockPanel.Dock="Left">
@@ -36,7 +36,13 @@
                         <Button Content="Edith" Margin="5" Padding="5" Width="100"/>
                     </StackPanel>
                     <Grid>
-                        <ListBox ItemsSource="{Binding ListItemProduct}"/>
+                        <ListBox ItemsSource="{Binding ListItemProduct}" Width="{Binding ElementName=MainWindow, Path=Width}">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                        </ListBox>
                     </Grid>
                 </DockPanel>
             </TabItem>

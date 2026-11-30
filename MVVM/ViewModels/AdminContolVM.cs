@@ -3,14 +3,24 @@ using MVVM.Models;
 using MVVM.View;
 using MVVM.View.Contorls.ListItems;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 
 namespace MVVM.ViewModels
 {
-    public class AdminContolVM
+    public class AdminContolVM: INotifyPropertyChanged
     {
-        public ObservableCollection<UserControl> ListItemProduct { get; set; }
+        public ObservableCollection<UserControl> ListItemProduct 
+        { 
+            get; 
+            set
+            { 
+                field = value; 
+                OnPropertyChanged("ListItemProduct"); 
+            } 
+        }
         public ObservableCollection<Product> Products { get; set; }
         public AdminContolVM()
         {
@@ -63,14 +73,21 @@ namespace MVVM.ViewModels
                 return field ??
                   (field = new RelayCommand(obj =>
                   {
-                      LocalApplicationContext.Products.Add
-                      (
-                          new Product() { Id = 3, Count = 5, Description = "description 3", Discont = 5, Name = "name 3", Price = 1000, ImagePath = "Source/Images/default.png" }
-                      );
-
-                      ListItemProduct = InitItemProduct(Products);
+                      AddProductWindow addProduct = new();
+                      if(addProduct.ShowDialog() == true)
+                      {
+                          LocalApplicationContext.Products.Add(addProduct.NewProduct);
+                          ListItemProduct = InitItemProduct(Products);
+                      }
                   }));
             }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        public void OnPropertyChanged([CallerMemberName] string prop = "")
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(prop));
         }
     }
 }

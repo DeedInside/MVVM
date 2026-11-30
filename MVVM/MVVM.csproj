@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Source\Images\" />
+    <Folder Include="Source\Images\Products\" />
   </ItemGroup>
 
 </Project>
