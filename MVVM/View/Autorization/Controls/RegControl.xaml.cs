@@ -8,10 +8,12 @@ namespace MVVM.View.Controls
 {
     public partial class RegControl : UserControl
     {
+        private ApplicationContext _context;
         public RegControl()
         {
             InitializeComponent();
             DataContext = this;
+            _context = new ApplicationContext();
         }
         public event EventHandler? ButtonClicAuth;
         public string Login { get; set; } = "";
@@ -30,17 +32,18 @@ namespace MVVM.View.Controls
                       {
                           if(OnePassword == TwoPassword)
                           {
-                              User? user = LocalApplicationContext.Users.FirstOrDefault(q => q.Login == Login);
+                              User? user = _context.Users.FirstOrDefault(q => q.Login == Login);
                               if(user == null)
                               {
                                   User regUser = new User()
                                   {
                                       Login = Login,
                                       Password = OnePassword, 
-                                      Role = LocalApplicationContext.Roles[0]
+                                      Role = _context.Roles.FirstOrDefault(q => q.Name == "user") //
                                   };
 
-                                  LocalApplicationContext.Users.Add(regUser);
+                                  _context.Users.Add(regUser);
+                                  _context.SaveChanges();
                                   ButtonClicAuth?.Invoke(this, EventArgs.Empty);
                               }
                               else

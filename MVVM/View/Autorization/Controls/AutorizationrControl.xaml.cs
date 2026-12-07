@@ -9,6 +9,7 @@ namespace MVVM.View.Controls
 {
     public partial class AutorizationrControl : UserControl
     {
+        private ApplicationContext _context;
         public event EventHandler? ButtonClicReg;
         public event EventHandler? ButtonClickAuth;
         public User AuthUser { get; set; } = null;
@@ -18,6 +19,7 @@ namespace MVVM.View.Controls
         {
             InitializeComponent();
             DataContext = this;
+            _context = new ApplicationContext();
         }
 
         private RelayCommand autCommand;
@@ -30,7 +32,7 @@ namespace MVVM.View.Controls
                   {
                       if (!string.IsNullOrWhiteSpace(Login) && !string.IsNullOrWhiteSpace(Password))
                       {
-                          User? user = LocalApplicationContext.Users.FirstOrDefault(
+                          User? user = _context.Users.FirstOrDefault(
                               q => q.Login == Login && q.Password == Password);
 
                           if(user != null)

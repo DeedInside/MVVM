@@ -13,6 +13,8 @@ namespace MVVM.Models
         public int Discont { get; set { field = value; OnPropertyChanged("Discont"); } }
         public int Count { get; set { field = value; OnPropertyChanged("Count"); } }
 
+        public Product() { }
+
         public event PropertyChangedEventHandler PropertyChanged;
         public void OnPropertyChanged([CallerMemberName] string prop = "")
         {
