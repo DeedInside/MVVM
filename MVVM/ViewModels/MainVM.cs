@@ -21,7 +21,7 @@ namespace MVVM.ViewModels
             }
             else if (user.Role.Name == "admin")
             {
-                AdminControl control = new AdminControl();
+                AdminControl control = new AdminControl(user);
                 SelectControl = control;
             }
         }

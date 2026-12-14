@@ -1,0 +1,50 @@
+﻿<Window x:Class="MVVM.View.EdithProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MVVM.View"
+        mc:Ignorable="d"
+        Title="EdithProductWindow" Height="460" Width="400">
+    <StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <TextBox Text="{Binding OldProduct.Name}" Width="120"/>
+                    <Label Content="Name"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <TextBox Text="{Binding OldProduct.Price}" Width="120"/>
+                    <Label Content="Price"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <TextBox Text="{Binding OldProduct.Discont}" Width="120"/>
+                    <Label Content="Discont"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <TextBox Text="{Binding OldProduct.Count}" Width="120"/>
+                    <Label Content="Count"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <Image Source="{Binding OldProduct.ImagePath}"
+                   Width="140" Height="100"/>
+                <TextBlock>
+                <Run Text="Путь:" />
+                <Run Text="{Binding OldProduct.ImagePath}"/>
+                </TextBlock>
+                <Button Content="Добавить изображение" Margin="5" Width="150"
+                    Command="{Binding AddImagePathCommand}"/>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel Margin="5">
+            <Label Content="Description"/>
+            <TextBox Text="{Binding OldProduct.Description}" Height="200"
+                 TextWrapping="Wrap"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Отмена" Margin="5" Width="120" Command="{Binding ExitCommand}"/>
+            <Button Content="изменить" Margin="5" Width="120" Command="{Binding AddCommand}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -7,11 +7,11 @@ namespace MVVM.View.Contorls
 {
     public partial class AdminControl : UserControl
     {
-        public AdminControl()
+        public AdminControl(User user)
         {
             InitializeComponent();
 
-            AdminContolVM contolVM = new AdminContolVM();
+            AdminContolVM contolVM = new AdminContolVM(user);
             DataContext = contolVM;
         }
     }

@@ -14,8 +14,9 @@
                     <MenuItem Header="выход" Command="{Binding ExitAuthCommand}"/>
                 </MenuItem>
             </Menu>
-            <StackPanel DockPanel.Dock="Right">
-                <Label Content="123123123"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Label Content="добро пожаловать "/>
+                <Label Content="{Binding User.Login}"/>
             </StackPanel>
             <StackPanel>
                 
@@ -32,11 +33,14 @@
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="5">
                         <Button Content="Add" Margin="5" Padding="5" Width="100"
                                 Command="{Binding AddCommand}"/>
-                        <Button Content="Remove" Margin="5" Padding="5" Width="100"/>
-                        <Button Content="Edith" Margin="5" Padding="5" Width="100"/>
+                        <Button Content="Remove" Margin="5" Padding="5" Width="100"
+                                Command="{Binding RemoveCommand}"/>
+                        <Button Content="Edith" Margin="5" Padding="5" Width="100"
+                                Command="{Binding EdithCommand}"/>
                     </StackPanel>
                     <Grid>
-                        <ListBox ItemsSource="{Binding ListItemProduct}" Width="{Binding ElementName=MainWindow, Path=Width}">
+                        <ListBox ItemsSource="{Binding ListItemProduct}" Width="{Binding ElementName=MainWindow, Path=Width}"
+                                 SelectedValue="{Binding selectedProduct}">
                             <ListBox.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <WrapPanel />

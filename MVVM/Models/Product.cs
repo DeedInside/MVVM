@@ -15,6 +15,11 @@ namespace MVVM.Models
 
         public Product() { }
 
+        public override string ToString()
+        {
+            return $"{Id}: {Name} - {Description}";
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
         public void OnPropertyChanged([CallerMemberName] string prop = "")
         {

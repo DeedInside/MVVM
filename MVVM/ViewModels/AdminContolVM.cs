@@ -1,4 +1,5 @@
-﻿using MVVM.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using MVVM.Data;
 using MVVM.Models;
 using MVVM.View;
 using MVVM.View.Contorls.ListItems;
@@ -12,19 +13,34 @@ namespace MVVM.ViewModels
 {
     public class AdminContolVM: INotifyPropertyChanged
     {
+        public ItemProductControl selectedProduct { get; set; }
+        private ApplicationContext _context;
+        public User User { get; set; }
         public ObservableCollection<UserControl> ListItemProduct 
         { 
             get; 
             set
             { 
                 field = value; 
-                OnPropertyChanged("ListItemProduct"); 
+                OnPropertyChanged("ListItemProduct");
             } 
         }
-        public ObservableCollection<Product> Products { get; set; }
-        public AdminContolVM()
+        public ObservableCollection<Product> Products 
+        { 
+            get
+            {
+                return field;
+            }
+            set
+            {
+                field = value;
+            } 
+        }
+        public AdminContolVM(User user)
         {
-            Products = LocalApplicationContext.Products;
+            _context = new ApplicationContext();
+            this.User = user;
+            Products = _context.Products.Local.ToObservableCollection();
             ListItemProduct = InitItemProduct(Products);
         }
 
@@ -76,13 +92,61 @@ namespace MVVM.ViewModels
                       AddProductWindow addProduct = new();
                       if(addProduct.ShowDialog() == true)
                       {
-                          LocalApplicationContext.Products.Add(addProduct.NewProduct);
+                          _context.Products.Add(addProduct.NewProduct);
+                          _context.SaveChanges();
+
                           ListItemProduct = InitItemProduct(Products);
                       }
                   }));
             }
         }
 
+        public RelayCommand RemoveCommand
+        {
+            get
+            {
+                return field ??
+                  (field = new RelayCommand(obj =>
+                  {
+                      if(selectedProduct != null)
+                      {
+                          if(selectedProduct.DataContext is Product product)
+                          {
+                              _context.Products.Remove(product);
+                              _context.SaveChanges();
+
+                              ListItemProduct = InitItemProduct(Products);
+                          }
+                          
+                      }
+                  }));
+            }
+        }
+        public RelayCommand EdithCommand
+        {
+            get
+            {
+                return field ??
+                  (field = new RelayCommand(obj =>
+                  {
+                      Product product = (Product)selectedProduct.DataContext;
+                      EdithProductWindow edithProduct = new(product);
+
+                      if(edithProduct.ShowDialog() == true)
+                      {
+                          product.Count = edithProduct.NewProduct.Count;
+                          product.Name = edithProduct.NewProduct.Name;
+                          product.Discont = edithProduct.NewProduct.Discont;
+                          product.Description = edithProduct.NewProduct.Description;
+                          product.Price = edithProduct.NewProduct.Price;
+                          product.ImagePath = edithProduct.NewProduct.ImagePath;
+
+                          _context.Entry(product).State = EntityState.Modified;
+                          _context.SaveChanges();
+                      }
+                  }));
+            }
+        }
         public event PropertyChangedEventHandler PropertyChanged;
         public void OnPropertyChanged([CallerMemberName] string prop = "")
         {
